@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CranioView: use-case segmentation</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fff;--fg:#1c2428;--mut:#5d6b72;--line:#d5dde1;--card:#f5f8f9;--teal:#0f8a8a;--red:#c8453b;--amb:#b7791f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14191c;--fg:#e8eef0;--mut:#98a7ad;--line:#2f3b41;--card:#1c2327;--teal:#3fc1c1;--red:#ec7b72;--amb:#e0a84c}}
+:root[data-theme="dark"]{--bg:#14191c;--fg:#e8eef0;--mut:#98a7ad;--line:#2f3b41;--card:#1c2327;--teal:#3fc1c1;--red:#ec7b72;--amb:#e0a84c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px 16px 40px}
+main{max-width:1000px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}
+p.s{color:var(--mut);margin:0 0 14px}
+.tg{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+.tg button{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 14px;border-radius:20px;font:inherit;cursor:pointer}
+.tg button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.fig{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px;overflow-x:auto}
+svg{display:block;width:100%;min-width:640px;height:auto;font-family:inherit}
+svg text{fill:var(--fg)}svg .m{fill:var(--mut)}
+.b{cursor:default;transition:transform .5s}
+.leg{display:flex;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin:8px 0}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--card);position:sticky;top:0}
+table.h .at,table.h td:nth-child(6){display:none}
+td:first-child{font-weight:700;color:var(--teal)}
+td.r{min-width:60px;background:repeating-linear-gradient(transparent,transparent 23px,var(--line) 24px)}
+.c{color:var(--red)}
+.note{color:var(--mut);font-size:13px}
+</style></head><body><main>
+<h1>Where could CranioView matter most?</h1>
+<p class="s">Top use cases from our neurointensivist conversations. Frequency means the share of at-risk patients who fall into each scenario. These are hypotheses to challenge: where does each belong, and how would you rank them?</p><p class="note"><b>Internal version.</b> Clinician names appear in the table (one asked not to be named publicly). <button id="at" style="font:inherit">Hide attribution column</button></p>
+
+<div class="tg" role="group" aria-label="X-axis measure">
+<span class="note" style="align-self:center">X-axis:</span>
+<button data-k="o" aria-pressed="true">Overall impact</button>
+<button data-k="c" aria-pressed="false">Clinical impact</button>
+<button data-k="e" aria-pressed="false">Economic benefit</button>
+</div>
+<div class="fig"><svg id="f" viewBox="0 0 760 500" role="img" aria-label="Bubble chart of use cases by impact and frequency"></svg></div>
+<div class="leg"><span>Solid ring: raised by 2+ clinicians</span><span>Dashed ring: one clinician or contested</span><span>Amber ★: priority use cases (most mentioned); teal: for discussion</span></div>
+
+<h2>Same information as a table</h2>
+<div class="tw"><table id="t"><thead><tr><th>#</th><th>Use case / patient type</th><th>Frequency</th><th>Clinical impact</th><th>Economic benefit</th><th class="at">Supported by (internal)</th><th>Pushback / open question</th><th>Your rank</th></tr></thead><tbody></tbody></table></div>
+<h2>Who is in each population?</h2>
+<p class="note">Shared base: adult TBI patients with reduced consciousness in the neuro-ICU, without ocular or orbital injury. Severe TBI (GCS ≤8) generally gets an EVD per guidelines, so the greatest value is expected in the moderate and borderline range.</p>
+<div class="tw"><table style="min-width:820px"><thead><tr><th></th><th>#1 Earlier EVD placement</th><th>#2 Avoid unnecessary EVD</th><th>#4 Surveillance for deterioration</th></tr></thead><tbody>
+<tr><td>Who</td><td>Moderate TBI (e.g. GCS 13) with a baseline scan whose exam then worsens (e.g. GCS 13→9)</td><td>EVD is uncertain (borderline exam or imaging, e.g. moderate TBI around GCS 9–13, or a sedated / equivocal exam), but ICP would never get high</td><td>Late-moderate / early-severe TBI with no monitor planned (can be examined, basal cisterns open on CT); most stay stable, a few worsen</td></tr>
+<tr><td>Decision it informs</td><td>Place an EVD now, within the hour, instead of waiting for CT and more exams</td><td>Place an EVD or not</td><td>Is this patient getting worse, and do we need to escalate?</td></tr>
+<tr><td>What the result triggers</td><td>High, with a falling GCS: EVD without waiting for CT</td><td>Normal: defer or skip the EVD</td><td>High: CT, call neurosurgery, consider EVD</td></tr>
+<tr><td>Scan pattern</td><td>Baseline, then daily or serial</td><td>One or a few early scans</td><td>Repeated spot checks (e.g. hourly with pupil checks), so nurse-run</td></tr>
+<tr><td>Size</td><td>Unquantified; the subset of #4 who worsen</td><td>~15–25% (CranioView estimate)</td><td>~30–40% (intensivist estimate, one site)</td></tr>
+</tbody></table></div>
+<p class="note">#1 is the subset of the #4 pool who worsen, so the two overlap: #4 is the whole watched group, #1 is the moment it pays off. #2 is a different decision in a similar patient group: no clear trajectory, and the question is whether an EVD is needed at all. Internal note: the 30–40% was said about intubated severe TBI in answer to “unclear when to pull the trigger”; assigning it to #4 is our reading. Confirm with the clinician. Elo’s view that severe TBI already gets an EVD per guidelines differs from that site’s estimate of uncertainty in severe TBI.</p>
+<p class="note"><b>Numbering:</b> use cases are ordered by chart position (impact plus frequency), with ties broken by how many clinicians raised them. #1 and #2 are the priorities.</p>
+<p class="note"><b>Footnote, other populations mentioned:</b> intracranial tumours (Reynolds Apr; Elo Oct 26: reframe the same scenarios for oncology patients, where hospitals see more emotional and financial value than in TBI; team figures: ~20,000 per year with elevated ICP from malignancy vs ~800,000 TBI, ~200,000 per year at risk); large MCA stroke / hemicraniectomy timing (Leah: side-to-side comparison and trend when the exam worsens but before a blown pupil; thresholds would need an observational study first; Reynolds Apr); subdural hematoma, often unmonitored and not in ICU (Reynolds Nov); ICU admission triage (Roth Nov); low-resource, austere and prolonged field care (Powell, strongly; Reynolds questions the action it enables); organ-donation timing (Reynolds Nov; parked); outpatient / normal-pressure hydrocephalus and neuro-ophthalmic use (Reynolds cautions: different physiology); mild TBI / sports. <b>Internal cautions from Elo:</b> UCLA practice is not representative of most US hospitals (community hospitals scan less), so seek community neurointensivist and neurosurgeon views; never raise the neurosurgeon-friction angle in a pitch.</p>
+<p class="note">Scores (1–5) are our judgment, not measured data. The 30–40% figure is the only share quantified by a clinician; the 15–25% for #1 is our estimate. Economic columns need validation with value-analysis / administrators; clinicians told us they focus on outcomes.</p>
+</main>
+<script>
+const D=[
+{n:1,s:1,d:0,l:"Earlier EVD placement when TBI worsens (e.g. moderate TBI, GCS 13→9)",c:4,e:4,f:4.1,
+ a:"Elo (Oct 26: highest-value and most common scenario; baseline ONSD, then EVD within the hour without waiting for CT; severe TBI at GCS ≤8 already gets an EVD per guidelines). Roth (Nov: earlier monitoring or decompression, fewer ICP crises). Reynolds (Nov: ~3 days of serial exams and daily CTs before EVD).",
+ fq:"Medium–high. The subset of the #4 pool who worsen; Elo calls it the most common scenario; share unquantified (UCSD baseline: ~3 d to monitor)",
+ ci:"Faster ICP control: EVD within the hour, no wait for CT; fewer ICP crises",
+ ec:"Fewer CTs, ICU, ventilator and hospital days (CranioView cost model); EVD placed sooner",
+ q:"Is a rising ONSD plus a falling GCS enough to skip CT, clinically and legally? Academic and community practice differ."},
+{n:2,s:1,d:0,l:"Avoid unnecessary EVD (EVD uncertain; ICP would never get high)",c:4,e:5,f:3.1,
+ a:"Reynolds (Apr: “home run” is preventing unnecessary EVDs; Nov: unclear when to pull the trigger). Leah (Oct: primary use; EVDs placed in altered-mental-status TBI, ICP never rises, nothing drains, removed after ~2 weeks; infection risk). Roth (Oct/Nov: borderline and equivocal-exam patients). Elo (Oct 26: “compelling”; lets neurosurgeons skip an EVD with confidence; has not yet assessed ROI). Our view: less common than #1.",
+ fq:"Medium–high. ~15–25% of the pool (CranioView estimate; no clinician gave a ratio). Cf. Reynolds’ hypothetical 20% of EVDs unnecessary (Apr); UCSD discovery: ~25% of EVD patients never exceed 20 mmHg",
+ ci:"Objective trigger replaces serial exams; avoids hemorrhage and infection; keeps neck MRI open",
+ ec:"Highest of the five: avoids the EVD procedure, its complications, serial CTs and the monitored ICU days (UCSD baseline: ~8 d with monitor)",
+ q:"Serial CT head is the easy default. A missed high-ICP patient would sink trust, so sensitivity must be very high."},
+{n:3,s:0,d:0,l:"Triage after EVD removal (and, later, earlier removal)",c:4,e:3,f:3.6,
+ a:"Elo (Oct 26: GCS 10→8 after removal; a stable ONSD rules out ICP, avoiding CT, transport and re-placing an EVD; “high frequency and high value”). Roth (Aug/Nov: surgeons want monitors out early; provider tension). Team pushback: a saved CT is only ~$2,000, so ROI is weak unless it prevents transport-related decompensation.",
+ fq:"Medium–high. Elo: very common after EVD removal; pool limited to patients who had an EVD",
+ ci:"Rules ICP in or out when a patient worsens (vs seizures, metabolic causes); avoids transport for CT; avoids a repeat EVD",
+ ec:"Modest per case (~$2,000 per CT avoided); larger if earlier removal shortens ICU stay (literature; needs proof with CranioView)",
+ q:"Needs a baseline and trend from before removal. Earlier removal is a continuum, but must be shown separately."},
+{n:4,s:0,d:0,l:"Surveillance for deterioration (late-moderate / early-severe TBI, no monitor)",c:3,e:2,f:4,
+ a:"Reynolds (Nov: ~30–40% of intubated severe TBI; would use it for the small share who worsen; fewer sedation interruptions). Roth (Oct: adjunct for moderate and severe). Reynolds (Apr: nurse-run with hourly checks). Elo (Oct 26: moderate TBI is the most common scenario; a day-one baseline gives constant reliable data to follow).",
+ fq:"High. ~30–40% (Reynolds; one site, partly inflated by a surgeon who rarely places monitors). Only a small share deteriorate",
+ ci:"Earlier flag of worsening; fewer sedation / analgesia interruptions for neuro checks",
+ ec:"Possibly fewer serial CTs; modest per patient, large pool",
+ q:"Open cisterns plus a good exam may already be enough. Needs repeated, nurse-run scans."},
+{n:5,s:0,d:1,l:"Invasive monitor contraindicated / non-TBI (cardiac arrest, liver failure)",c:3.5,e:2,f:1.8,
+ a:"Roth (Aug/Oct: primary use; coagulopathy, hepatic encephalopathy, cardiac arrest). Powell (Oct: ICP cases after cardiac arrest in his cardiac ICU). Reynolds questions it (Apr/Nov: liver failure often pre-terminal; “if you can’t treat it, why measure?”).",
+ fq:"Low–medium; unquantified",
+ ci:"Objective ICP where none exists today",
+ ec:"Hard to quantify; maybe ICU triage",
+ q:"Contested: what action follows? Possible answers: osmotherapy, prognosis, triage."}];
+const X={o:d=>(d.c+d.e)/2,c:d=>d.c,e:d=>d.e};
+const W=760,H=500,L=70,R=20,T=20,B=60,x0=.5,x1=5.5,y0=.5,y1=5.5;
+const sx=v=>L+(v-x0)/(x1-x0)*(W-L-R), sy=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);
+const svg=document.getElementById('f');let k='o';
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p,txt){const e=document.createElementNS(NS,t);for(const i in a)e.setAttribute(i,a[i]);if(txt!=null)e.textContent=txt;(p||svg).appendChild(e);return e}
+el('rect',{x:sx(3),y:T,width:sx(x1)-sx(3),height:sy(3)-T,fill:'#0f8a8a',opacity:.08});
+el('line',{x1:sx(3),x2:sx(3),y1:T,y2:H-B,stroke:'var(--line)','stroke-width':1.5});
+el('line',{x1:L,x2:W-R,y1:sy(3),y2:sy(3),stroke:'var(--line)','stroke-width':1.5});
+el('rect',{x:L,y:T,width:W-L-R,height:H-T-B,fill:'none',stroke:'var(--line)'});
+const q=[[L+8,T+16,'Frequent, lower impact','start'],[W-R-8,T+16,'Frequent and high impact','end'],[L+8,H-B-8,'Less frequent, lower impact','start'],[W-R-8,H-B-8,'High impact, less frequent','end']];
+q.forEach(a=>el('text',{x:a[0],y:a[1],'text-anchor':a[3],'font-size':12,class:'m','font-weight':600},0,a[2]));
+const xl=el('text',{x:(L+W-R)/2,y:H-14,'text-anchor':'middle','font-size':13},0,'');
+el('text',{x:16,y:(T+H-B)/2,'text-anchor':'middle','font-size':13,transform:`rotate(-90 16 ${(T+H-B)/2})`},0,'Patient-type frequency (lower to higher)');
+el('text',{x:L,y:H-36,'font-size':11,class:'m'},0,'Lower');el('text',{x:W-R,y:H-36,'font-size':11,class:'m','text-anchor':'end'},0,'Higher');
+const bs=D.map(d=>{const g=el('g',{class:'b'});
+ el('circle',{r:17,fill:d.s?'var(--amb)':'var(--teal)',opacity:.9,stroke:'var(--fg)','stroke-width':2,'stroke-dasharray':d.d?'4 3':'none'},g);
+ el('text',{y:5,'text-anchor':'middle','font-size':14,'font-weight':700,style:'fill:#fff'},g,d.n+(d.s?'★':''));
+ el('title',{},g,d.n+'. '+d.l);return g});
+const lg=document.createElement('div');lg.className='leg';lg.style.display='block';
+lg.innerHTML=D.map(d=>`<div><b>${d.n}${d.s?'★':''}</b> ${d.l}</div>`).join('');
+document.querySelector('.fig').after(lg);
+function draw(){xl.textContent={o:'Overall impact (clinical + economic)',c:'Clinical impact',e:'Economic benefit to hospital'}[k]+' (lower to higher)';
+ D.forEach((d,i)=>bs[i].style.transform=`translate(${sx(X[k](d))}px,${sy(d.f)}px)`)}
+bs.forEach(g=>g.style.transform='translate(0,0)');
+draw();
+document.querySelectorAll('.tg button').forEach(b=>b.onclick=()=>{k=b.dataset.k;document.querySelectorAll('.tg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+const tb=document.querySelector('#t tbody');
+D.forEach(d=>{const r=tb.insertRow();[d.n+(d.s?'★':''),d.l,d.fq,d.ci,d.ec,d.a,d.q,''].forEach((v,i)=>{const c=r.insertCell();c.textContent=v;if(i==7)c.className='r'})});
+document.getElementById('at').onclick=e=>{const h=document.getElementById('t').classList.toggle('h');e.target.textContent=h?'Show attribution column':'Hide attribution column'};
+</script></body></html>
