@@ -40,7 +40,7 @@ svg text{fill:var(--fg)}svg .m{fill:var(--mut)}
 <h1>Where would a bedside ICP assessment matter most?</h1>
 <p class="note">Four short scenarios, two questions each. About three minutes, and there are no wrong answers.</p>
 <div class="stem"><b>Imagine</b> a patient with a significant neurologic emergency and a worrisome exam. You have a reliable, nurse-run, 15-second ultrasound-based bedside assessment that gives you an ICP estimate you can act on.
-<div class="key"><span>1 Low · 2 Low-medium · 3 Medium · 4 Medium-high · 5 High</span><span id="cnt">0 of 8 answered</span></div></div>
+<div class="key"><span>Impact: 1 Low to 5 High · Frequency: 1 Never to 5 Frequently</span><span id="cnt">0 of 8 answered</span></div></div>
 <div id="cards"></div>
 <label>Anything missing or worth changing? Other patient populations, use cases, or thoughts on how you ranked them?<textarea id="cm"></textarea></label>
 <div class="row"><label>Your role (optional)<select id="role"><option value="">Select…</option><option>Neurointensivist</option><option>Intensivist</option><option>ICU nurse</option><option>Neurosurgeon</option><option>Other</option></select></label>
@@ -62,10 +62,10 @@ const S=[
 {n:"Surveillance and earlier EVD placement",d:"Late-moderate to early-severe head-injury patients without invasive monitoring are assessed repeatedly. A rising intracranial pressure trend identifies those who are worsening and prompts earlier CT imaging, EVD placement, or decompression."},
 {n:"Triage after EVD removal",d:"A patient gets worse after the drain is taken out. CranioView can show whether intracranial pressure is the cause or something else (such as seizures), and may later help doctors remove the drain sooner."}];
 const Q=["How much would this tool change your decisions or the patient outcome?","How often do you see a patient like this in your practice?"];
-const LB=["Low","Low-med","Medium","Med-high","High"],A=S.map(()=>[0,0]);
+const LF=["Never","Rarely","Sometimes","Often","Frequently"],LB=["Low","Low-med","Medium","Med-high","High"],A=S.map(()=>[0,0]);
 const $=id=>document.getElementById(id),cards=$('cards');
 S.forEach((s,i)=>{const c=document.createElement('div');c.className='card';c.id='c'+i;
- c.innerHTML=`<h3><span>Scenario ${i+1}.</span> ${s.n}</h3><p>${s.d}</p><div class="pair">`+Q.map((q,k)=>`<div><div class="q">${q}</div><div class="sc" role="radiogroup" aria-label="${q}">`+[1,2,3,4,5].map(v=>`<button type="button" data-i="${i}" data-k="${k}" data-v="${v}" aria-pressed="false"><b>${v}</b><small>${LB[v-1]}</small></button>`).join('')+`</div></div>`).join('')+`</div>`;
+ c.innerHTML=`<h3><span>Scenario ${i+1}.</span> ${s.n}</h3><p>${s.d}</p><div class="pair">`+Q.map((q,k)=>`<div><div class="q">${q}</div><div class="sc" role="radiogroup" aria-label="${q}">`+[1,2,3,4,5].map(v=>`<button type="button" data-i="${i}" data-k="${k}" data-v="${v}" aria-pressed="false"><b>${v}</b><small>${(k?LF:LB)[v-1]}</small></button>`).join('')+`</div></div>`).join('')+`</div>`;
  cards.appendChild(c)});
 function count(){const n=A.flat().filter(Boolean).length;$('cnt').textContent=n+' of 8 answered'}
 cards.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;
@@ -90,7 +90,7 @@ $('ok').onclick=()=>{
  S.forEach((s,i)=>$('c'+i).classList.toggle('miss',!A[i][0]||!A[i][1]));
  if(bad>=0){$('msg').textContent='Please answer both questions for every scenario (the highlighted ones are incomplete).';$('c'+bad).scrollIntoView({behavior:'smooth',block:'center'});return}
  const rk=S.map((s,i)=>({n:s.n,t:A[i][0]+A[i][1]})).sort((a,b)=>b.t-a.t).map(x=>x.n).join(' > ');
- const t=['CranioView use-case survey','Role: '+($('role').value||'-')+' | Site: '+($('site').value||'-'),'Scale 1-5 (1 Low, 2 Low-medium, 3 Medium, 4 Medium-high, 5 High)',''].concat(S.map((s,i)=>`${i+1}. ${s.n}: impact ${A[i][0]}, frequency ${A[i][1]}`),['','Order (impact + frequency): '+rk,'Comments: '+($('cm').value||'-'),'','DATA '+JSON.stringify({role:$('role').value,site:$('site').value,a:S.map((s,i)=>[i+1,A[i][0],A[i][1]]),c:$('cm').value})]).join('\n');
+ const t=['CranioView use-case survey','Role: '+($('role').value||'-')+' | Site: '+($('site').value||'-'),'Impact scale 1-5 (1 Low, 2 Low-medium, 3 Medium, 4 Medium-high, 5 High). Frequency scale 1-5 (1 Never, 2 Rarely, 3 Sometimes, 4 Often, 5 Frequently)',''].concat(S.map((s,i)=>`${i+1}. ${s.n}: impact ${A[i][0]}, frequency ${A[i][1]}`),['','Order (impact + frequency): '+rk,'Comments: '+($('cm').value||'-'),'','DATA '+JSON.stringify({role:$('role').value,site:$('site').value,a:S.map((s,i)=>[i+1,A[i][0],A[i][1]]),c:$('cm').value})]).join('\n');
  $('res').value=t;viz();$('out').hidden=false;$('msg').textContent='';
  $('msg2').textContent=TO?'Press “Open email to send” to send this to '+TO+'. If your email app does not open, copy the text and send it yourself.':'Press “Open email to send”, or copy the text and send it to your CranioView contact.';
  $('out').scrollIntoView({behavior:'smooth'})};
