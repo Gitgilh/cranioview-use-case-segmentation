@@ -26,7 +26,7 @@ button.p{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:
 .lg div{margin:6px 0}.lg b{color:var(--teal)}
 </style></head><body><main>
 <h1>Where would a non-invasive ICP check matter most?</h1>
-<p class="s">Imagine a reliable, nurse-run, 15-second bedside check that tells you whether ICP is likely normal or high. This takes about three minutes, and there are no wrong answers.</p>
+<p class="s">Imagine a reliable, nurse-run, 15-second ultrasound-based bedside assessment that gives you an ICP estimate you can act on. This takes about three minutes, and there are no wrong answers.</p>
 <ol><li>Drag each numbered circle to where it belongs for <i>your</i> ICU.</li>
 <li>Left to right: how much would a result change care or outcomes? Bottom to top: how often do you see this patient type?</li>
 <li>Press “Confirm”, then send us the result.</li></ol>
@@ -35,7 +35,7 @@ button.p{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:
 <div class="fig"><svg id="f" viewBox="0 0 760 540" role="img" aria-label="Chart where you drag five use cases by impact and frequency"></svg></div>
 <div class="tg"><button id="blank">Start from a blank tray</button><button id="reset">Reset to starting positions</button></div>
 <div class="lg" id="lg"></div>
-<label>Anything missing? Other patient types, or why you placed something where you did.<textarea id="cm"></textarea></label>
+<label>Anything missing or worth changing? Other patient populations, use cases, or thoughts on how you ranked them?<textarea id="cm"></textarea></label>
 <div class="tg"><button class="p" id="ok">Confirm my arrangement</button></div>
 <p class="note" id="msg" role="status"></p>
 <section id="out" hidden><h2>Your arrangement</h2>
@@ -46,11 +46,11 @@ button.p{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:
 <script>
 const TO="";
 const U=[
-["Earlier EVD placement when head injury worsens","Moderate TBI (e.g. GCS 13) scanned at baseline, whose exam then worsens (e.g. GCS 13 to 9). A high result supports placing an EVD within the hour instead of waiting for CT.",4,4.1],
-["Avoid unnecessary EVD","Patients where an EVD is uncertain (borderline or equivocal exam, e.g. moderate TBI) but whose ICP would never get high. A normal result could let you defer the EVD.",4.5,3.1],
-["Triage after EVD removal","A patient worsens after the EVD is removed (e.g. GCS 10 to 8): is it ICP, or seizures or metabolic causes? Later, the same confidence could support removing the EVD earlier.",3.5,3.6],
-["Surveillance for deterioration","Late-moderate / early-severe TBI with no monitor planned; repeated checks to catch the few who worsen.",2.5,4],
-["Invasive monitor not possible","For example coagulopathy, liver failure or cardiac arrest, where invasive monitoring is not an option.",2.75,1.8]];
+["Earlier EVD placement when head injury worsens","Patients who meet or approach criteria for an invasive monitor (or have an equivocal exam). CranioView shows a rising brain pressure trend, which prompts earlier CT imaging, EVD placement, or decompression.",4,4.1],
+["Avoid unnecessary EVD","The same patient pool as #1. Patients whose ICP would never become elevated. A normal brain pressure trend could support deferring EVD placement.",4.5,3.1],
+["Triage after EVD removal","A patient gets worse after the drain is taken out. CranioView can show whether brain pressure is the cause or something else (such as seizures), and may later help doctors remove the drain sooner.",3.5,3.6],
+["Surveillance for deterioration","Late-moderate to early-severe TBI patients without invasive monitoring. Repeated assessments help identify those who are worsening and require escalation.",2.5,4],
+["Invasive monitor not possible","Patients who cannot safely have an invasive brain-pressure monitor (for example, because of bleeding problems, liver failure or cardiac arrest, or some stroke patients).",2.75,1.8]];
 const W=760,H=540,L=60,R=20,T=20,B=100,PW=W-L-R,PH=H-B-T;
 const sx=v=>L+(v-.5)/5*PW,sy=v=>H-B-(v-.5)/5*PH;
 const svg=document.getElementById('f'),NS='http://www.w3.org/2000/svg';
