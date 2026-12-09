@@ -57,10 +57,10 @@ svg text{fill:var(--fg)}svg .m{fill:var(--mut)}
 <script>
 const TO="";
 const S=[
-{id:5,n:"Invasive monitor not possible",d:"Patients who cannot safely have an invasive intracranial pressure monitor (for example, because of bleeding problems, liver failure or cardiac arrest, or some stroke patients)."},
-{id:2,n:"Avoid unnecessary EVD",d:"It is unclear whether the patient needs a drain (EVD), and their ICP would never become elevated. A normal intracranial pressure trend could support deferring EVD placement."},
-{id:"1+4",n:"Surveillance and earlier EVD placement",d:"Late-moderate to early-severe head-injury patients without invasive monitoring are assessed repeatedly. A rising intracranial pressure trend identifies those who are worsening and prompts earlier CT imaging, EVD placement, or decompression."},
-{id:3,n:"Triage after EVD removal",d:"A patient gets worse after the drain is taken out. CranioView can show whether intracranial pressure is the cause or something else (such as seizures), and may later help doctors remove the drain sooner."}];
+{n:"Invasive monitor not possible",d:"Patients who cannot safely have an invasive intracranial pressure monitor (for example, because of bleeding problems, liver failure or cardiac arrest, or some stroke patients)."},
+{n:"Avoid unnecessary EVD",d:"It is unclear whether the patient needs a drain (EVD), and their ICP would never become elevated. A normal intracranial pressure trend could support deferring EVD placement."},
+{n:"Surveillance and earlier EVD placement",d:"Late-moderate to early-severe head-injury patients without invasive monitoring are assessed repeatedly. A rising intracranial pressure trend identifies those who are worsening and prompts earlier CT imaging, EVD placement, or decompression."},
+{n:"Triage after EVD removal",d:"A patient gets worse after the drain is taken out. CranioView can show whether intracranial pressure is the cause or something else (such as seizures), and may later help doctors remove the drain sooner."}];
 const Q=["How much would this tool change your decisions or the patient outcome?","How often do you see a patient like this in your practice?"];
 const LB=["Low","Low-med","Medium","Med-high","High"],A=S.map(()=>[0,0]);
 const $=id=>document.getElementById(id),cards=$('cards');
@@ -90,7 +90,7 @@ $('ok').onclick=()=>{
  S.forEach((s,i)=>$('c'+i).classList.toggle('miss',!A[i][0]||!A[i][1]));
  if(bad>=0){$('msg').textContent='Please answer both questions for every scenario (the highlighted ones are incomplete).';$('c'+bad).scrollIntoView({behavior:'smooth',block:'center'});return}
  const rk=S.map((s,i)=>({n:s.n,t:A[i][0]+A[i][1]})).sort((a,b)=>b.t-a.t).map(x=>x.n).join(' > ');
- const t=['CranioView use-case survey','Role: '+($('role').value||'-')+' | Site: '+($('site').value||'-'),'Scale 1-5 (1 Low, 2 Low-medium, 3 Medium, 4 Medium-high, 5 High)',''].concat(S.map((s,i)=>`${i+1}. ${s.n}: impact ${A[i][0]}, frequency ${A[i][1]}`),['','Order (impact + frequency): '+rk,'Comments: '+($('cm').value||'-'),'','DATA '+JSON.stringify({role:$('role').value,site:$('site').value,a:S.map((s,i)=>[s.id,A[i][0],A[i][1]]),c:$('cm').value})]).join('\n');
+ const t=['CranioView use-case survey','Role: '+($('role').value||'-')+' | Site: '+($('site').value||'-'),'Scale 1-5 (1 Low, 2 Low-medium, 3 Medium, 4 Medium-high, 5 High)',''].concat(S.map((s,i)=>`${i+1}. ${s.n}: impact ${A[i][0]}, frequency ${A[i][1]}`),['','Order (impact + frequency): '+rk,'Comments: '+($('cm').value||'-'),'','DATA '+JSON.stringify({role:$('role').value,site:$('site').value,a:S.map((s,i)=>[i+1,A[i][0],A[i][1]]),c:$('cm').value})]).join('\n');
  $('res').value=t;viz();$('out').hidden=false;$('msg').textContent='';
  $('msg2').textContent=TO?'Press “Open email to send” to send this to '+TO+'. If your email app does not open, copy the text and send it yourself.':'Press “Open email to send”, or copy the text and send it to your CranioView contact.';
  $('out').scrollIntoView({behavior:'smooth'})};
