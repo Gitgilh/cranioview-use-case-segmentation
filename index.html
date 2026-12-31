@@ -39,7 +39,7 @@ svg text{fill:var(--fg)}svg .m{fill:var(--mut)}
 </style></head><body><main>
 <h1>Where would a bedside ICP assessment matter most?</h1>
 <p class="note">Four short scenarios, two questions each. About three minutes, and there are no wrong answers.</p>
-<div class="stem"><b>Imagine</b> a patient with a significant neurologic emergency and a worrisome exam. You have a reliable and quick intracranial pressure (ICP) assessment from optic nerve sheath and surrounding tissue dynamic measurements.
+<div class="stem"><b>Imagine</b> a patient with a significant neurologic emergency and a worrisome exam. You have a reliable, quick, and non-invasive intracranial pressure (ICP) assessment from optic nerve sheath and surrounding tissue dynamic measurements.
 <div class="key"><span>Impact: 1 Low to 5 High · Frequency: 1 Never to 5 Frequently</span><span id="cnt">0 of 8 answered</span></div></div>
 <div id="cards"></div>
 <label>Anything missing or worth changing? Other patient populations, use cases, or thoughts on how you ranked them?<textarea id="cm"></textarea></label>
@@ -57,10 +57,10 @@ svg text{fill:var(--fg)}svg .m{fill:var(--mut)}
 <script>
 const TO="";
 const S=[
-{n:"Invasive monitor not possible",d:"Patients who cannot safely have an invasive intracranial pressure monitor because of coagulopathy."},
+{n:"Invasive monitor not possible",d:"Patients who cannot safely have an invasive ICP monitor because of coagulopathy."},
 {n:"Avoid invasive monitoring",d:"For a borderline scenario, where it is unclear whether a patient’s ICP would ever become elevated, a normal ICP trend from this noninvasive tool could support deferring EVD placement (or replacement)."},
-{n:"Surveillance and earlier EVD use",d:"Patients at risk of elevated ICP are repeatedly assessed. A worrisome CranioView intracranial pressure trend identifies those with concerns for elevated ICP, prompting early CT imaging and EVD placement."},
-{n:"Decision support for early EVD removal",d:"A patient has an EVD and is neurologically stable for several days. You would like to take the EVD out with confidence that you do not miss a late recurrence of elevated ICP. CranioView can give you a non-invasive option in this scenario."}];
+{n:"Surveillance and earlier EVD use",d:"Patients at risk of elevated ICP are repeatedly assessed. A worrisome non-invasive ICP trend identifies those with concerns for elevated ICP, prompting early CT imaging and EVD placement."},
+{n:"Decision support for early EVD removal",d:"A patient has an EVD and is neurologically stable for several days. You would like to take the EVD out with confidence that you do not miss a late recurrence of elevated ICP. You now have the non-invasive option described above for monitoring."}];
 const Q=["How much might this tool change the patient outcome on average?","How often do you see a patient like this in your practice?"];
 const LF=["Never","Rarely","Sometimes","Often","Frequently"],LB=["Low","Low-med","Medium","Med-high","High"],A=S.map(()=>[0,0]);
 const $=id=>document.getElementById(id),cards=$('cards');
